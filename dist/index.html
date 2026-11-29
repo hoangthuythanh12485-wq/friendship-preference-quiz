@@ -27,8 +27,7 @@
     <p class="lead">八个友情里的小瞬间。别选看起来更体面的答案，选你真的会做的那一下。</p>
     <div class="chips"><span class="chip">约 2 分钟</span><span class="chip">4 种结果</span><span class="chip">答案只留在浏览器</span></div>
     <img class="chibi" src="assets/chibi.png" alt="棕色低马尾卡通女孩">
-    <div class="price" style="text-align:center;margin:10px 0 14px">¥0.99 <small>购买后完整测试一次性开放</small></div>
-    <button id="startBtn" class="btn primary">支付 0.99 元，开始测试</button>
+    <button id="startBtn" class="btn primary">开始测试</button>
     <p class="micro" style="text-align:center;margin:14px 0 0">8 道题＋完整结果＋朋友圈分享卡。趣味测试，非科学评估。</p>
   </section>
 
@@ -49,8 +48,9 @@
     </div>
     <div class="share-prompt">先别告诉朋友答案。把结果卡发给她，让她猜猜你是哪一种，再看看她猜得准不准。</div>
     <div id="fullContent"></div>
-    <div class="row">
-      <button id="makeCardBtn" class="btn secondary">生成朋友圈结果卡</button>
+    <button id="makeCardBtn" class="btn secondary">生成朋友圈结果卡</button>
+    <div class="row" style="margin-top:10px">
+      <button id="copyResultBtn" class="btn ghost">复制朋友圈文案</button>
       <button id="shareBtn" class="btn ghost">发给朋友猜一猜</button>
     </div>
     <button id="retryBtn" class="btn ghost" style="margin-top:10px">换一种直觉再测一次</button>
@@ -71,17 +71,6 @@
   <div class="footer">yeah yeah · 每天一个小判断<br>本测试仅供娱乐与自我观察，不替代专业心理咨询。</div>
 </main>
 
-<dialog id="payDialog">
-  <div class="modal">
-    <h2>购买后开始测试</h2>
-    <p class="lead">正式版本会在这里完成 0.99 元支付，支付成功后进入八道题，并直接获得完整结果与朋友圈分享卡。</p>
-    <p class="micro">当前是私有原型，不会真实扣款。</p>
-    <div class="modal-actions">
-      <button id="previewFullBtn" class="btn primary">模拟支付成功，开始测试</button>
-      <button id="closePayBtn" class="btn ghost">暂时不看</button>
-    </div>
-  </div>
-</dialog>
 <div id="toast" class="toast">已复制</div>
 
 <script>
@@ -129,9 +118,8 @@ async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=res
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 function copyText(){const r=results[current],t=`测完发现我是「${r.name}」。${r.share}\n你猜得准我吗？也去测测你的友情吃醋人格。`;navigator.clipboard.writeText(t).then(()=>toast("朋友圈文案已复制"))}
 async function nativeShare(){const r=results[current],text=`我是${r.name}。${r.share} 你猜得准我吗？`;if(navigator.share){try{await navigator.share({title:"友情吃醋人格测试",text,url:location.href})}catch(e){}}else{await navigator.clipboard.writeText(`${text}\n${location.href}`);toast("链接和文案已复制")}}
-$("#startBtn").onclick=()=>$("#payDialog").showModal();$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#shareBtn").onclick=nativeShare;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#backBtn").onclick=()=>show("#result");
+$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#copyResultBtn").onclick=copyText;$("#shareBtn").onclick=nativeShare;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#backBtn").onclick=()=>show("#result");
 $("#downloadBtn").onclick=()=>{const a=document.createElement("a");a.download=`友情吃醋人格-${results[current].name}.png`;a.href=$("#shareCanvas").toDataURL("image/png");a.click()};
-$("#closePayBtn").onclick=()=>$("#payDialog").close();$("#previewFullBtn").onclick=()=>{$("#payDialog").close();show("#quiz");renderQ()};
 </script>
 </body>
 </html>
