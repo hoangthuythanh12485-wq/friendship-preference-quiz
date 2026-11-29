@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f0e8">
-  <title>友情吃醋人格测试</title>
-  <meta name="description" content="朋友有了新朋友，你会怎么吃醋？八个友情瞬间，测出你的真实反应。">
+  <title>你最在意哪种友情偏爱</title>
+  <meta name="description" content="朋友有了新朋友，测测你最在意哪一种友情偏爱。">
   <style>
     :root{--paper:#f8f2e9;--card:#fffaf4;--ink:#2f2925;--muted:#85776d;--line:#ded2c5;--accent:#a65d3f;--accent2:#6d7969;--shadow:0 18px 50px rgba(80,58,42,.11)}
     *{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
@@ -23,8 +23,8 @@
 <main class="shell">
   <div class="brand">YEAH YEAH · 友情小测试</div>
   <section id="start" class="panel hero">
-    <h1>朋友有了新朋友<br>你会怎么吃醋</h1>
-    <p class="lead">八个友情里的小瞬间。别选看起来更体面的答案，选你真的会做的那一下。</p>
+    <h1>朋友有了新朋友<br>你最在意哪种偏爱</h1>
+    <p class="lead">有些瞬间，心里还是会轻轻酸一下。你在意的可能是，她那里还保留着哪一种属于你的特别。</p>
     <div class="chips"><span class="chip">约 2 分钟</span><span class="chip">4 种结果</span><span class="chip">答案只留在浏览器</span></div>
     <img class="chibi" src="assets/chibi.png" alt="棕色低马尾卡通女孩">
     <button id="startBtn" class="btn primary">开始测试</button>
@@ -39,14 +39,14 @@
   </section>
 
   <section id="result" class="panel hidden">
-    <div class="result-kicker">你的友情吃醋人格</div>
+    <div class="result-kicker">你最在意的友情偏爱</div>
     <h2 id="resultName" class="result-name"></h2>
     <p id="resultLine" class="result-line"></p>
     <div class="mini-card">
       <div class="micro">最容易触发你的那一下</div>
       <p id="trigger" class="tagline"></p>
     </div>
-    <div class="share-prompt">先别告诉朋友答案。把结果卡发给她，让她猜猜你是哪一种，再看看她猜得准不准。</div>
+    <div class="share-prompt">先别告诉朋友答案。把结果卡发给她，问一句：“你觉得我最在意哪一种偏爱？”</div>
     <div id="fullContent"></div>
     <button id="makeCardBtn" class="btn secondary">生成朋友圈结果卡</button>
     <div class="row" style="margin-top:10px">
@@ -64,6 +64,7 @@
       <button id="downloadBtn" class="btn primary">保存图片</button>
       <button id="copyBtn" class="btn secondary">复制朋友圈文案</button>
     </div>
+    <button id="copyLinkBtn" class="btn secondary" style="margin-top:10px">复制测试链接</button>
     <button id="nativeShareBtn" class="btn ghost" style="margin-top:10px">系统分享</button>
     <button id="backBtn" class="btn ghost" style="margin-top:10px">返回我的结果</button>
   </section>
@@ -75,36 +76,36 @@
 
 <script>
 const questions=[
- {q:"朋友把一件重要的事先告诉了别人，你会",o:["记住自己是最后才知道的","笑着问，怎么没先跟我说","回一句挺好的，然后安静下来","直接说，下次我想先听你讲"]},
- {q:"她发了一组和新朋友的合照，你会",o:["把每张照片都看一遍","评论一句，哟，新搭子出现了","点个赞，然后退出朋友圈","私聊问，下次什么时候一起拍"]},
- {q:"你们常去的那家店，她带别人去了，你会",o:["一眼认出她点了你们常点的东西","问一句，这不是我们的店吗","假装没看见，之后也不再提","约她再去一次，坐原来的位置"]},
- {q:"群聊里你说的话没人接，她却马上回复别人，你会",o:["记住她隔了多久才回你","发个表情，问我被屏蔽了吗","撤回刚才那句话","换个话题重新找她说一句"]},
- {q:"原本约好的周末，她临时陪别人去了，你会",o:["记住她是什么时候改的安排","直接问，那我排到哪天","回一句没事，自己另外安排","再发两个时间，让她重新选"]},
- {q:"她和别人有了一个你听不懂的玩笑，你会",o:["悄悄记住她们笑了多久","跟着笑，再问一句什么意思","等话题过去，少说一点","找个只有你们懂的梗接回去"]},
- {q:"她需要人陪时，先找的不是你，你会",o:["想起以前她总是先找你","半开玩笑问，轮不到我啦","告诉自己没关系，先退一步","晚一点问她现在还需要陪吗"]},
- {q:"哪一个瞬间最容易让你吃醋",o:["她记得别人的小习惯，却忘了你的","她和别人有了你听不懂的默契","她需要人陪时，先找的不是你","她把原本属于你们的时间给了别人"]}
+ {q:"她进入了一个新的朋友圈，哪件事最让你安心",o:["遇到重要决定，她还是会先问你的想法","你们以前的暗号，她一直没有忘","再忙，她也会提前约好下一次见面","看到一点小事，她还是会随手发给你"]},
+ {q:"她最近发生了一件很重要的事，哪一幕最让你失落",o:["你是从别人那里才知道的","她和别人有了一个你听不懂的称呼","她说没时间见你，却和别人见了好几次","如果你不主动问，她什么也不会跟你讲"]},
+ {q:"她恋爱以后，哪件事最容易让你安心",o:["关系有了新进展，她还是会先告诉你","属于你们的称呼和玩笑，她依然记得","她会给你们留下一段固定的见面时间","看到好玩的，她还是会第一时间发来"]},
+ {q:"你们很久没有见面，哪一句最戳你",o:["这件事我一直想先跟你说","刚看到这个，只有你能懂","下个月空一天，我们见一面","没什么事，就是突然想找你"]},
+ {q:"一群朋友聚在一起，哪个瞬间让你觉得自己仍然特别",o:["她认真介绍，这是我很重要的朋友","你们对视一下，就知道对方在想什么","人群散了，她还留下来陪你走一段","回家以后，她单独说今天见到你真好"]},
+ {q:"她生日快到了，哪一种安排最让你开心",o:["她最先来问你，那天有没有时间","她还记得你们每年都会做的那件小事","再多安排，也给你们单独留了一顿饭","生日还没到，她就开始分享最近的期待"]},
+ {q:"哪一种变化最容易让你吃醋",o:["重要的事，你开始越来越晚才知道","原本只属于你们的默契，也出现在别人身上","你们的见面，总被其他安排往后挪","除了有事需要你，她平时很少再主动联系"]},
+ {q:"如果朋友只能向你证明一件事，你希望是哪一句",o:["重要的事情，我还是会先想到你","有些默契，我只想和你保留","生活再忙，我也愿意给你留时间","我找你不需要理由，只是因为想起你"]}
 ];
 const results={
- A:{name:"默默记账型",line:"你很少立刻表现出来，却会把顺序、时间和小细节记得很清楚。",trigger:"她记得别人的小习惯，却忘了你的。",share:"我表面没事，心里连时间顺序都记得。",full:[
-  ["你真正介意的","你在意的往往不是那件小事本身，而是自己有没有从熟悉的位置上往后退。细节是你判断关系变化的证据。"],
-  ["别人容易误会你的地方","你没有当场说，对方可能真的以为你不在意。等细节攒多了，你已经在心里走了很远。"],
-  ["你需要的确认","一句具体的回应，比泛泛的安慰更有用。你想知道的是，对方有没有看见那个变化。"],
-  ["可以试着这样说","“那天我是最后知道的，我其实有一点失落。下次重要的事，也想早点听你讲。”"]]},
- B:{name:"玩笑试探型",line:"你会用一句轻松的话把醋意递出去，看看对方会不会接住。",trigger:"她和别人有了你听不懂的玩笑。",share:"我说的是玩笑，等的却是一句认真回答。",full:[
-  ["你真正介意的","你想确认自己仍然是特别的，又不想把气氛弄重，所以先用玩笑试水温。"],
-  ["别人容易误会你的地方","你的玩笑太像随口一说，对方可能跟着笑过去，没听见里面那点认真。"],
-  ["你需要的确认","你需要的不是对方立刻证明什么，而是愿意停下来问一句，你是不是有点在意。"],
-  ["可以试着这样说","“我刚才那句有一点认真。你们有了我不知道的默契时，我会有点吃醋。”"]]},
- C:{name:"安静撤退型",line:"你察觉到位置变了，第一反应是把自己收回来。",trigger:"她需要人陪时，先找的不是你。",share:"我不会争位置，只会慢慢减少主动。",full:[
-  ["你真正介意的","你害怕自己开口以后显得多余，所以先退开，观察对方会不会发现你的安静。"],
-  ["别人容易误会你的地方","你越平静，对方越可能看不出你受伤了。等她发现时，你已经很少主动靠近。"],
-  ["你需要的确认","你需要一个不会让自己难堪的入口，让真实感受被听见，也让对方有机会回应。"],
-  ["可以试着这样说","“我这几天有点安静，是因为那件事让我觉得自己离你远了一点。”"]]},
- D:{name:"重新靠近型",line:"你吃醋以后会想办法把距离拉回来，用新的共同时间确认位置。",trigger:"她把原本属于你们的时间给了别人。",share:"比起一个人猜，我更想重新靠近一次。",full:[
-  ["你真正介意的","你在意共同时间有没有被替代。重新约一次，是你确认这段友情仍然有位置的方式。"],
-  ["别人容易误会你的地方","你很快开始安排下一次，看起来像什么都没发生，真实的失落可能被藏在行动后面。"],
-  ["你需要的确认","除了新的约定，你也需要听见对方理解为什么那次改变会让你失落。"],
-  ["可以试着这样说","“我想再约一次，也想告诉你，上次临时改掉我们的安排，我其实有点难过。”"]]}
+ A:{name:"重要的事，先想到我",line:"你最在意的友情偏爱，是第一时间被想起。",trigger:"她的重要生活发生了很久，自己却最后才知道。",share:"重要的事，她会先想到我。",full:[
+  ["你真正介意的","朋友可以认识很多人。真正让你吃醋的，是她的重要生活已经往前走了很远，自己却成了最后才知道的人。"],
+  ["你想确认的","你想确认自己有没有继续参与她真正重要的生活。事情发生的顺序，在你心里也代表关系的位置。"],
+  ["对方可能没意识到的","她可能觉得晚一点告诉你并不影响关系，却不知道这种延迟会让你感觉自己离她的生活远了一点。"],
+  ["可以试着这样说","“我当然希望你有更多朋友。只是重要的事如果很晚才知道，我会觉得自己离你的生活远了一点。”"]]},
+ B:{name:"有些默契，只属于我们",line:"你最在意的友情偏爱，是不可复制的专属感。",trigger:"属于你们的称呼、暗号和习惯，也开始出现在别人身上。",share:"有些默契，我还是希望只属于我们。",full:[
+  ["你真正介意的","一个称呼、一家店、一句暗号，别人看起来只是小事，你却会把它们当成这段友情独有的证明。"],
+  ["你想确认的","你想确认这段友情里仍然保留着只有你们懂的共同语言。它让你知道，自己不是随时可以被替换的人。"],
+  ["对方可能没意识到的","她可能只是自然地分享，却不知道同样的动作被复制以后，你会怀疑以前的特别是否还成立。"],
+  ["可以试着这样说","“我知道朋友之间不用争唯一。但有些只有我们懂的东西，我还是会希望它一直特别。”"]]},
+ C:{name:"再忙，也会给我留时间",line:"你最在意的友情偏爱，是被认真地安排进生活。",trigger:"你们的约定，总被其他安排一次次往后挪。",share:"生活再忙，也愿意给彼此留时间。",full:[
+  ["你真正介意的","你接受朋友有新的关系和圈子。真正让你失落的，是每一次见面都要等，每一个约定都可以被别的安排替换。"],
+  ["你想确认的","你想要的不是随叫随到，而是一段真实留下来的时间，让这段友情继续发生。"],
+  ["对方可能没意识到的","她可能一直觉得下次再约就好，却没发现一次次没有日期的下次，会慢慢消耗你的主动。"],
+  ["可以试着这样说","“我们都可以有自己的生活。但如果每次约定都被往后放，我会慢慢不知道什么时候还能见到你。”"]]},
+ D:{name:"没出什么事，也会主动找我",line:"你最在意的友情偏爱，是没有目的的想起。",trigger:"除了需要安慰和帮助，她平时很少再主动联系。",share:"没出什么事，她也会主动想起我。",full:[
+  ["你真正介意的","你愿意听朋友倾诉，也愿意在她需要时出现。真正让你难受的，是每一次联系都带着问题。"],
+  ["你想确认的","你想确认自己不仅是解决问题的人，也还是那个值得分享开心、无聊和琐碎小事的人。"],
+  ["对方可能没意识到的","一句“还是你最懂我”听起来很亲密，但如果只在困难时出现，也会让你怀念以前那些无事发生的联系。"],
+  ["可以试着这样说","“我愿意在你需要的时候陪你。但我也会想念以前那些没什么事，我们也会随手找对方的日子。”"]]}
 };
 let index=0,scores={A:0,B:0,C:0,D:0},picked=[],current=null;
 const $=s=>document.querySelector(s);const show=id=>{["#start","#quiz","#result","#cardSection"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
@@ -114,11 +115,13 @@ function finish(){const order=["A","B","C","D"];current=order.sort((a,b)=>scores
 function reset(){index=0;scores={A:0,B:0,C:0,D:0};picked=[];current=null;show("#start")}
 function roundRect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
 function wrapCanvas(ctx,text,x,y,max,lineH){let line="",lines=[];for(const ch of text){const t=line+ch;if(ctx.measureText(t).width>max&&line){lines.push(line);line=ch}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return y+lines.length*lineH}
-async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);ctx.fillStyle="#ead8ca";ctx.beginPath();ctx.arc(945,120,175,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#aab5a7";ctx.lineWidth=5;ctx.beginPath();ctx.arc(80,1230,120,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 68px sans-serif";ctx.fillText("我的友情吃醋人格",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 86px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你猜我是哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("朋友有了新朋友，你会怎么吃醋",90,1220);ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("来测测，再把结果发给我",90,1300);show("#cardSection")}
+async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);ctx.fillStyle="#ead8ca";ctx.beginPath();ctx.arc(945,120,175,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#aab5a7";ctx.lineWidth=5;ctx.beginPath();ctx.arc(80,1230,120,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 62px sans-serif";ctx.fillText("我最在意的友情偏爱",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你觉得我最在意哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("朋友有了新朋友，测测你最在意哪种偏爱",90,1220);ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("测完，把你的结果发给我",90,1300);show("#cardSection")}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
-function copyText(){const r=results[current],t=`测完发现我是「${r.name}」。${r.share}\n你猜得准我吗？也去测测你的友情吃醋人格。`;navigator.clipboard.writeText(t).then(()=>toast("朋友圈文案已复制"))}
-async function nativeShare(){const r=results[current],text=`我是${r.name}。${r.share} 你猜得准我吗？`;if(navigator.share){try{await navigator.share({title:"友情吃醋人格测试",text,url:location.href})}catch(e){}}else{await navigator.clipboard.writeText(`${text}\n${location.href}`);toast("链接和文案已复制")}}
-$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#copyResultBtn").onclick=copyText;$("#shareBtn").onclick=nativeShare;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#backBtn").onclick=()=>show("#result");
+async function copyValue(value,success){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{throw new Error("clipboard unavailable")}}catch(e){const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy")}catch(err){}area.remove();if(!ok){toast("复制失败，请长按手动复制");return false}}toast(success);return true}
+function shareCopy(){const r=results[current];return `测完发现，我最在意的友情偏爱是“${r.name}”。${r.share}\n你觉得准吗？也测测你最在意哪一种。`}
+function copyText(){return copyValue(shareCopy(),"朋友圈文案已复制")}
+async function nativeShare(){const text=shareCopy();if(navigator.share){try{await navigator.share({title:"你最在意哪种友情偏爱",text,url:location.href});return}catch(e){if(e&&e.name==="AbortError")return}}await copyValue(`${text}\n${location.href}`,"文案和测试链接已复制")}
+$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#copyResultBtn").onclick=copyText;$("#shareBtn").onclick=drawCard;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#copyLinkBtn").onclick=()=>copyValue(location.href,"测试链接已复制");$("#backBtn").onclick=()=>show("#result");
 $("#downloadBtn").onclick=()=>{const a=document.createElement("a");a.download=`友情吃醋人格-${results[current].name}.png`;a.href=$("#shareCanvas").toDataURL("image/png");a.click()};
 </script>
 </body>
