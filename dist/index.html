@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0e8">
+  <title>友情吃醋人格测试</title>
+  <meta name="description" content="朋友有了新朋友，你会怎么吃醋？八个友情瞬间，测出你的真实反应。">
+  <style>
+    :root{--paper:#f8f2e9;--card:#fffaf4;--ink:#2f2925;--muted:#85776d;--line:#ded2c5;--accent:#a65d3f;--accent2:#6d7969;--shadow:0 18px 50px rgba(80,58,42,.11)}
+    *{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+    button{font:inherit}.shell{width:min(100%,720px);margin:auto;padding:24px 18px 48px}.brand{font-size:.82rem;letter-spacing:.12em;color:var(--muted);text-align:center;margin-bottom:18px}.panel{background:var(--card);border:1px solid rgba(132,105,86,.15);border-radius:28px;padding:28px 22px;box-shadow:var(--shadow)}
+    h1,h2,p{margin-top:0}h1{font-size:clamp(2rem,8vw,3.3rem);line-height:1.12;letter-spacing:-.045em;margin-bottom:16px}h2{font-size:1.55rem;line-height:1.35}.lead{font-size:1.03rem;line-height:1.8;color:#564b44}.micro{font-size:.86rem;color:var(--muted);line-height:1.65}.hero{position:relative;overflow:hidden;padding-bottom:12px}.hero:before,.hero:after{content:"";position:absolute;border-radius:999px;opacity:.55;z-index:0}.hero:before{width:150px;height:150px;background:#ead8ca;right:-45px;top:-40px}.hero:after{width:80px;height:80px;border:2px solid #b7c0b3;left:-35px;bottom:25px}.hero>*{position:relative;z-index:1}.chibi{width:155px;height:auto;display:block;margin:8px auto 2px}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}.chip{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:.84rem;color:#655950;background:rgba(255,255,255,.45)}
+    .btn{width:100%;border:0;border-radius:16px;padding:15px 18px;cursor:pointer;font-weight:700;transition:.18s transform,.18s opacity}.btn:active{transform:scale(.98)}.primary{background:var(--ink);color:#fff}.secondary{background:#efe3d6;color:var(--ink)}.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.accent{background:var(--accent);color:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .hidden{display:none!important}.progress-wrap{height:7px;background:#eadfd4;border-radius:99px;overflow:hidden;margin:5px 0 24px}.progress{height:100%;width:0;background:var(--accent);transition:width .25s}.qmeta{color:var(--accent);font-size:.84rem;font-weight:700;letter-spacing:.08em}.question{font-size:1.45rem;line-height:1.45;margin:12px 0 22px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:1px solid var(--line);background:#fffdf9;border-radius:17px;padding:15px 16px;line-height:1.55;color:var(--ink);cursor:pointer}.option:hover{border-color:#b79780;background:#fff8ef}.letter{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#f0e1d4;color:var(--accent);font-weight:800;margin-right:9px}
+    .result-kicker{color:var(--accent);font-weight:700;font-size:.88rem}.result-name{font-size:2.25rem;line-height:1.15;margin:8px 0 10px}.result-line{font-size:1.05rem;line-height:1.75;color:#564b44}.mini-card{border:1px solid var(--line);background:#fffdf9;border-radius:20px;padding:18px;margin:20px 0}.locked{position:relative;overflow:hidden}.locked:after{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;background:linear-gradient(transparent,var(--card) 70%)}.blur{filter:blur(5px);user-select:none}.price{font-size:1.35rem;font-weight:800}.price small{font-size:.85rem;color:var(--muted);font-weight:500}.share-prompt{background:#e9eee7;border-radius:18px;padding:16px;margin:18px 0;color:#445044;line-height:1.65}.full-section{border-top:1px solid var(--line);padding-top:19px;margin-top:19px}.full-section h3{font-size:1.05rem;margin:0 0 8px}.full-section p{line-height:1.75;color:#554a43}.tagline{font-size:1.2rem;line-height:1.65;font-weight:700;color:#493f39}
+    dialog{border:0;border-radius:24px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--shadow)}dialog::backdrop{background:rgba(45,37,32,.48)}.modal{padding:25px}.modal h2{margin-bottom:10px}.modal-actions{display:grid;gap:10px;margin-top:20px}
+    canvas{width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow);margin:12px 0 18px}.footer{text-align:center;color:var(--muted);font-size:.78rem;line-height:1.7;margin-top:24px}.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#2f2925;color:#fff;border-radius:999px;padding:10px 16px;font-size:.88rem;opacity:0;pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1}
+    @media(max-width:420px){.panel{padding:24px 18px}.row{grid-template-columns:1fr}.question{font-size:1.3rem}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <div class="brand">YEAH YEAH · 友情小测试</div>
+  <section id="start" class="panel hero">
+    <h1>朋友有了新朋友<br>你会怎么吃醋</h1>
+    <p class="lead">八个友情里的小瞬间。别选看起来更体面的答案，选你真的会做的那一下。</p>
+    <div class="chips"><span class="chip">约 2 分钟</span><span class="chip">4 种结果</span><span class="chip">答案只留在浏览器</span></div>
+    <img class="chibi" src="assets/chibi.png" alt="棕色低马尾卡通女孩">
+    <button id="startBtn" class="btn primary">开始测试</button>
+    <p class="micro" style="text-align:center;margin:14px 0 0">趣味测试，非科学评估。凭第一眼选就好。</p>
+  </section>
+
+  <section id="quiz" class="panel hidden" aria-live="polite">
+    <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+    <div id="qmeta" class="qmeta"></div>
+    <h2 id="question" class="question"></h2>
+    <div id="options" class="options"></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="result-kicker">你的友情吃醋人格</div>
+    <h2 id="resultName" class="result-name"></h2>
+    <p id="resultLine" class="result-line"></p>
+    <div class="mini-card">
+      <div class="micro">最容易触发你的那一下</div>
+      <p id="trigger" class="tagline"></p>
+    </div>
+    <div class="share-prompt">先别告诉朋友答案。把结果卡发给她，让她猜猜你是哪一种，再看看她猜得准不准。</div>
+    <div class="row">
+      <button id="makeCardBtn" class="btn secondary">生成朋友圈结果卡</button>
+      <button id="shareBtn" class="btn ghost">发给朋友猜一猜</button>
+    </div>
+    <div class="mini-card locked" id="lockedPreview">
+      <div class="micro">完整结果还会告诉你</div>
+      <p>你真正介意的是什么、别人最容易误会你的地方、你在友情里需要怎样的确认，以及一句不拧巴的表达方式。</p>
+      <p class="blur">你吃醋时看起来在意的是一件小事，真正想确认的是自己在这段友情里的位置有没有变化。</p>
+    </div>
+    <div class="price">¥0.99 <small>一次解锁完整结果</small></div>
+    <button id="unlockBtn" class="btn accent" style="margin-top:12px">解锁我的完整结果</button>
+    <button id="retryBtn" class="btn ghost" style="margin-top:10px">换一种直觉再测一次</button>
+  </section>
+
+  <section id="fullResult" class="panel hidden">
+    <div class="result-kicker">完整结果 · 原型预览</div>
+    <h2 id="fullName" class="result-name"></h2>
+    <div id="fullContent"></div>
+    <button id="fullCardBtn" class="btn secondary">保存完整结果卡</button>
+    <button id="backResultBtn" class="btn ghost" style="margin-top:10px">返回简版结果</button>
+  </section>
+
+  <section id="cardSection" class="panel hidden">
+    <div class="result-kicker">你的朋友圈结果卡</div>
+    <h2>让朋友先猜，再看答案</h2>
+    <canvas id="shareCanvas" width="1080" height="1440"></canvas>
+    <div class="row">
+      <button id="downloadBtn" class="btn primary">保存图片</button>
+      <button id="copyBtn" class="btn secondary">复制朋友圈文案</button>
+    </div>
+    <button id="nativeShareBtn" class="btn ghost" style="margin-top:10px">系统分享</button>
+    <button id="backBtn" class="btn ghost" style="margin-top:10px">返回我的结果</button>
+  </section>
+
+  <div class="footer">yeah yeah · 每天一个小判断<br>本测试仅供娱乐与自我观察，不替代专业心理咨询。</div>
+</main>
+
+<dialog id="payDialog">
+  <div class="modal">
+    <h2>支付功能待接入</h2>
+    <p class="lead">这是私有产品原型。正式上架后，这里会接入小红书店铺的 0.99 元购买入口与自动交付。</p>
+    <div class="modal-actions">
+      <button id="previewFullBtn" class="btn primary">先预览完整报告</button>
+      <button id="closePayBtn" class="btn ghost">暂时不看</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast">已复制</div>
+
+<script>
+const questions=[
+ {q:"朋友把一件重要的事先告诉了别人，你会",o:["记住自己是最后才知道的","笑着问，怎么没先跟我说","回一句挺好的，然后安静下来","直接说，下次我想先听你讲"]},
+ {q:"她发了一组和新朋友的合照，你会",o:["把每张照片都看一遍","评论一句，哟，新搭子出现了","点个赞，然后退出朋友圈","私聊问，下次什么时候一起拍"]},
+ {q:"你们常去的那家店，她带别人去了，你会",o:["一眼认出她点了你们常点的东西","问一句，这不是我们的店吗","假装没看见，之后也不再提","约她再去一次，坐原来的位置"]},
+ {q:"群聊里你说的话没人接，她却马上回复别人，你会",o:["记住她隔了多久才回你","发个表情，问我被屏蔽了吗","撤回刚才那句话","换个话题重新找她说一句"]},
+ {q:"原本约好的周末，她临时陪别人去了，你会",o:["记住她是什么时候改的安排","直接问，那我排到哪天","回一句没事，自己另外安排","再发两个时间，让她重新选"]},
+ {q:"她和别人有了一个你听不懂的玩笑，你会",o:["悄悄记住她们笑了多久","跟着笑，再问一句什么意思","等话题过去，少说一点","找个只有你们懂的梗接回去"]},
+ {q:"她需要人陪时，先找的不是你，你会",o:["想起以前她总是先找你","半开玩笑问，轮不到我啦","告诉自己没关系，先退一步","晚一点问她现在还需要陪吗"]},
+ {q:"哪一个瞬间最容易让你吃醋",o:["她记得别人的小习惯，却忘了你的","她和别人有了你听不懂的默契","她需要人陪时，先找的不是你","她把原本属于你们的时间给了别人"]}
+];
+const results={
+ A:{name:"默默记账型",line:"你很少立刻表现出来，却会把顺序、时间和小细节记得很清楚。",trigger:"她记得别人的小习惯，却忘了你的。",share:"我表面没事，心里连时间顺序都记得。",full:[
+  ["你真正介意的","你在意的往往不是那件小事本身，而是自己有没有从熟悉的位置上往后退。细节是你判断关系变化的证据。"],
+  ["别人容易误会你的地方","你没有当场说，对方可能真的以为你不在意。等细节攒多了，你已经在心里走了很远。"],
+  ["你需要的确认","一句具体的回应，比泛泛的安慰更有用。你想知道的是，对方有没有看见那个变化。"],
+  ["可以试着这样说","“那天我是最后知道的，我其实有一点失落。下次重要的事，也想早点听你讲。”"]]},
+ B:{name:"玩笑试探型",line:"你会用一句轻松的话把醋意递出去，看看对方会不会接住。",trigger:"她和别人有了你听不懂的玩笑。",share:"我说的是玩笑，等的却是一句认真回答。",full:[
+  ["你真正介意的","你想确认自己仍然是特别的，又不想把气氛弄重，所以先用玩笑试水温。"],
+  ["别人容易误会你的地方","你的玩笑太像随口一说，对方可能跟着笑过去，没听见里面那点认真。"],
+  ["你需要的确认","你需要的不是对方立刻证明什么，而是愿意停下来问一句，你是不是有点在意。"],
+  ["可以试着这样说","“我刚才那句有一点认真。你们有了我不知道的默契时，我会有点吃醋。”"]]},
+ C:{name:"安静撤退型",line:"你察觉到位置变了，第一反应是把自己收回来。",trigger:"她需要人陪时，先找的不是你。",share:"我不会争位置，只会慢慢减少主动。",full:[
+  ["你真正介意的","你害怕自己开口以后显得多余，所以先退开，观察对方会不会发现你的安静。"],
+  ["别人容易误会你的地方","你越平静，对方越可能看不出你受伤了。等她发现时，你已经很少主动靠近。"],
+  ["你需要的确认","你需要一个不会让自己难堪的入口，让真实感受被听见，也让对方有机会回应。"],
+  ["可以试着这样说","“我这几天有点安静，是因为那件事让我觉得自己离你远了一点。”"]]},
+ D:{name:"重新靠近型",line:"你吃醋以后会想办法把距离拉回来，用新的共同时间确认位置。",trigger:"她把原本属于你们的时间给了别人。",share:"比起一个人猜，我更想重新靠近一次。",full:[
+  ["你真正介意的","你在意共同时间有没有被替代。重新约一次，是你确认这段友情仍然有位置的方式。"],
+  ["别人容易误会你的地方","你很快开始安排下一次，看起来像什么都没发生，真实的失落可能被藏在行动后面。"],
+  ["你需要的确认","除了新的约定，你也需要听见对方理解为什么那次改变会让你失落。"],
+  ["可以试着这样说","“我想再约一次，也想告诉你，上次临时改掉我们的安排，我其实有点难过。”"]]}
+};
+let index=0,scores={A:0,B:0,C:0,D:0},picked=[],current=null;
+const $=s=>document.querySelector(s);const show=id=>{["#start","#quiz","#result","#fullResult","#cardSection"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+function renderQ(){const q=questions[index];$("#progress").style.width=`${index/questions.length*100}%`;$("#qmeta").textContent=`第 ${index+1} 题 · 共 ${questions.length} 题`;$("#question").textContent=q.q;const letters=["A","B","C","D"];$("#options").innerHTML=q.o.map((x,i)=>`<button class="option" data-letter="${letters[i]}"><span class="letter">${letters[i]}</span>${x}</button>`).join("");document.querySelectorAll(".option").forEach(b=>b.onclick=()=>answer(b.dataset.letter));}
+function answer(l){scores[l]++;picked.push(l);index++;if(index<questions.length)renderQ();else finish()}
+function finish(){const order=["A","B","C","D"];current=order.sort((a,b)=>scores[b]-scores[a]||picked.indexOf(a)-picked.indexOf(b))[0];const r=results[current];$("#resultName").textContent=r.name;$("#resultLine").textContent=r.line;$("#trigger").textContent=r.trigger;show("#result")}
+function reset(){index=0;scores={A:0,B:0,C:0,D:0};picked=[];current=null;show("#start")}
+function renderFull(){const r=results[current];$("#fullName").textContent=r.name;$("#fullContent").innerHTML=r.full.map(x=>`<div class="full-section"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");show("#fullResult")}
+function roundRect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
+function wrapCanvas(ctx,text,x,y,max,lineH){let line="",lines=[];for(const ch of text){const t=line+ch;if(ctx.measureText(t).width>max&&line){lines.push(line);line=ch}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return y+lines.length*lineH}
+async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);ctx.fillStyle="#ead8ca";ctx.beginPath();ctx.arc(945,120,175,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#aab5a7";ctx.lineWidth=5;ctx.beginPath();ctx.arc(80,1230,120,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 68px sans-serif";ctx.fillText("我的友情吃醋人格",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 86px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你猜我是哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("朋友有了新朋友，你会怎么吃醋",90,1220);ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("来测测，再把结果发给我",90,1300);show("#cardSection")}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function copyText(){const r=results[current],t=`测完发现我是「${r.name}」。${r.share}\n你猜得准我吗？也去测测你的友情吃醋人格。`;navigator.clipboard.writeText(t).then(()=>toast("朋友圈文案已复制"))}
+async function nativeShare(){const r=results[current],text=`我是${r.name}。${r.share} 你猜得准我吗？`;if(navigator.share){try{await navigator.share({title:"友情吃醋人格测试",text,url:location.href})}catch(e){}}else{await navigator.clipboard.writeText(`${text}\n${location.href}`);toast("链接和文案已复制")}}
+$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#fullCardBtn").onclick=drawCard;$("#shareBtn").onclick=nativeShare;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#backBtn").onclick=()=>show("#result");$("#backResultBtn").onclick=()=>show("#result");
+$("#downloadBtn").onclick=()=>{const a=document.createElement("a");a.download=`友情吃醋人格-${results[current].name}.png`;a.href=$("#shareCanvas").toDataURL("image/png");a.click()};
+$("#unlockBtn").onclick=()=>$("#payDialog").showModal();$("#closePayBtn").onclick=()=>$("#payDialog").close();$("#previewFullBtn").onclick=()=>{$("#payDialog").close();renderFull()};
+</script>
+</body>
+</html>
