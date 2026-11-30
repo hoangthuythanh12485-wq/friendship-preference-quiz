@@ -135,7 +135,30 @@ function finish(){const order=["A","B","C","D"];current=order.sort((a,b)=>scores
 function reset(){index=0;scores={A:0,B:0,C:0,D:0};picked=[];current=null;show("#start")}
 function roundRect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
 function wrapCanvas(ctx,text,x,y,max,lineH){let line="",lines=[];for(const ch of text){const t=line+ch;if(ctx.measureText(t).width>max&&line){lines.push(line);line=ch}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return y+lines.length*lineH}
-async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);roundRect(ctx,865,42,150,38,19,"#d9bba7");roundRect(ctx,930,96,85,20,10,"#aab5a7");ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 62px sans-serif";ctx.fillText("我最在意的友情偏爱",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");roundRect(ctx,90,295,12,760,6,"#a65d3f");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你觉得我最在意哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("先别问答案，凭你对我的了解猜一猜",90,1220);roundRect(ctx,90,1280,520,70,20,"#efe3d6");ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("把你的答案私聊给我",125,1325);show("#cardSection")}
+function softRect(ctx,x,y,w,h,r,fill){ctx.save();ctx.shadowColor="rgba(60,43,32,.12)";ctx.shadowBlur=28;ctx.shadowOffsetY=14;roundRect(ctx,x,y,w,h,r,fill);ctx.restore()}
+async function drawCard(){
+ const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];
+ ctx.clearRect(0,0,1080,1440);ctx.fillStyle="#f4efe7";ctx.fillRect(0,0,1080,1440);
+ ctx.fillStyle="#a65d3f";ctx.fillRect(0,0,24,1440);ctx.fillStyle="#d8dfd2";ctx.fillRect(24,0,10,1440);
+ ctx.fillStyle="#756a62";ctx.font="700 28px sans-serif";ctx.letterSpacing="5px";ctx.fillText("YEAH YEAH  /  FRIENDSHIP",76,92);ctx.letterSpacing="0px";
+ ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";ctx.fillText("我的友情偏爱",76,205);
+ ctx.fillStyle="#a65d3f";ctx.font="700 30px sans-serif";ctx.fillText("关于我在友情里最珍惜的那件事",78,262);
+ softRect(ctx,70,320,940,710,34,"#fffdf9");
+ ctx.fillStyle="#a65d3f";ctx.fillRect(70,320,940,20);
+ roundRect(ctx,126,382,190,56,12,"#e7eee3");ctx.fillStyle="#53604f";ctx.font="700 28px sans-serif";ctx.fillText("我的测试结果",151,420);
+ ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";let nameBottom=wrapCanvas(ctx,r.name,126,535,820,92);
+ ctx.fillStyle="#655a52";ctx.font="500 37px sans-serif";let lineBottom=wrapCanvas(ctx,r.line,126,nameBottom+18,820,57);
+ ctx.strokeStyle="#ded2c5";ctx.lineWidth=3;ctx.setLineDash([12,12]);ctx.beginPath();ctx.moveTo(126,lineBottom+35);ctx.lineTo(946,lineBottom+35);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#6d7969";ctx.font="700 29px sans-serif";ctx.fillText("我最舍不得失去的是",126,lineBottom+100);
+ ctx.fillStyle="#2f2925";ctx.font="700 40px sans-serif";wrapCanvas(ctx,r.trigger,126,lineBottom+165,820,60);
+ softRect(ctx,70,1080,940,245,28,"#302c29");
+ ctx.fillStyle="#d8dfd2";ctx.font="700 27px sans-serif";ctx.fillText("FRIEND CHECK",120,1145);
+ ctx.fillStyle="#fffaf4";ctx.font="900 45px sans-serif";ctx.fillText("你觉得这个结果准吗？",120,1215);
+ ctx.fillStyle="#e9ddd2";ctx.font="500 30px sans-serif";ctx.fillText("先别问答案，凭你对我的了解猜一猜",120,1272);
+ roundRect(ctx,715,1258,235,8,4,"#a65d3f");
+ ctx.fillStyle="#81756d";ctx.font="500 25px sans-serif";ctx.fillText("把你的答案私聊给我",76,1380);
+ show("#cardSection")
+}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copyValue(value,success){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{throw new Error("clipboard unavailable")}}catch(e){const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy")}catch(err){}area.remove();if(!ok){toast("复制失败，请长按手动复制");return false}}toast(success);return true}
 function shareCopy(){const r=results[current];return `测完发现，我最在意的友情偏爱是“${r.name}”。${r.share}\n你觉得准吗？先别问答案，猜猜我为什么会选中它。`}
