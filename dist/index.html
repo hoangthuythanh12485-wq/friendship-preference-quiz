@@ -82,10 +82,10 @@
     <canvas id="shareCanvas" width="1080" height="1440"></canvas>
     <div class="row">
       <button id="downloadBtn" class="btn primary">保存图片</button>
-      <button id="copyBtn" class="btn secondary">复制朋友圈文案</button>
+      <button id="shareImageBtn" class="btn secondary">分享结果图片</button>
     </div>
-    <button id="copyLinkBtn" class="btn secondary" style="margin-top:10px">复制测试链接</button>
-    <button id="nativeShareBtn" class="btn ghost" style="margin-top:10px">系统分享</button>
+    <button id="copyBtn" class="btn ghost" style="margin-top:10px">复制朋友圈文案</button>
+    <p class="micro" style="text-align:center;margin:12px 0 0">分享出去的只有结果图片，不含测试链接。</p>
     <button id="backBtn" class="btn ghost" style="margin-top:10px">返回我的结果</button>
   </section>
 
@@ -135,14 +135,15 @@ function finish(){const order=["A","B","C","D"];current=order.sort((a,b)=>scores
 function reset(){index=0;scores={A:0,B:0,C:0,D:0};picked=[];current=null;show("#start")}
 function roundRect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
 function wrapCanvas(ctx,text,x,y,max,lineH){let line="",lines=[];for(const ch of text){const t=line+ch;if(ctx.measureText(t).width>max&&line){lines.push(line);line=ch}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return y+lines.length*lineH}
-async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);ctx.fillStyle="#ead8ca";ctx.beginPath();ctx.arc(945,120,175,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#aab5a7";ctx.lineWidth=5;ctx.beginPath();ctx.arc(80,1230,120,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 62px sans-serif";ctx.fillText("我最在意的友情偏爱",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你觉得我最在意哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("朋友有了新朋友，测测你最在意哪种偏爱",90,1220);ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("测完，把你的结果发给我",90,1300);show("#cardSection")}
+async function drawCard(){const c=$("#shareCanvas"),ctx=c.getContext("2d"),r=results[current];ctx.fillStyle="#f8f2e9";ctx.fillRect(0,0,1080,1440);roundRect(ctx,865,42,150,38,19,"#d9bba7");roundRect(ctx,930,96,85,20,10,"#aab5a7");ctx.fillStyle="#8c7c70";ctx.font="700 30px sans-serif";ctx.fillText("YEAH YEAH · 友情小测试",90,105);ctx.fillStyle="#2f2925";ctx.font="900 62px sans-serif";ctx.fillText("我最在意的友情偏爱",90,230);roundRect(ctx,90,295,900,760,44,"#fffaf4");roundRect(ctx,90,295,12,760,6,"#a65d3f");ctx.fillStyle="#a65d3f";ctx.font="700 34px sans-serif";ctx.fillText("测试结果",145,385);ctx.fillStyle="#2f2925";ctx.font="900 76px sans-serif";ctx.fillText(r.name,145,505);ctx.fillStyle="#5c5048";ctx.font="500 40px sans-serif";let y=wrapCanvas(ctx,r.line,145,610,790,62);ctx.fillStyle="#6d7969";ctx.font="700 36px sans-serif";ctx.fillText("最戳我的那一下",145,y+65);ctx.fillStyle="#2f2925";ctx.font="700 42px sans-serif";wrapCanvas(ctx,r.trigger,145,y+130,790,64);ctx.fillStyle="#2f2925";ctx.font="800 39px sans-serif";ctx.fillText("你觉得我最在意哪一种？",90,1165);ctx.fillStyle="#7e7066";ctx.font="500 30px sans-serif";ctx.fillText("先别问答案，凭你对我的了解猜一猜",90,1220);roundRect(ctx,90,1280,520,70,20,"#efe3d6");ctx.fillStyle="#a65d3f";ctx.font="700 28px sans-serif";ctx.fillText("把你的答案私聊给我",125,1325);show("#cardSection")}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copyValue(value,success){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{throw new Error("clipboard unavailable")}}catch(e){const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy")}catch(err){}area.remove();if(!ok){toast("复制失败，请长按手动复制");return false}}toast(success);return true}
-function shareCopy(){const r=results[current];return `测完发现，我最在意的友情偏爱是“${r.name}”。${r.share}\n你觉得准吗？也测测你最在意哪一种。`}
+function shareCopy(){const r=results[current];return `测完发现，我最在意的友情偏爱是“${r.name}”。${r.share}\n你觉得准吗？先别问答案，猜猜我为什么会选中它。`}
 function copyText(){return copyValue(shareCopy(),"朋友圈文案已复制")}
-async function nativeShare(){const text=shareCopy();if(navigator.share){try{await navigator.share({title:"你最在意哪种友情偏爱",text,url:location.href});return}catch(e){if(e&&e.name==="AbortError")return}}await copyValue(`${text}\n${location.href}`,"文案和测试链接已复制")}
-$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#copyResultBtn").onclick=copyText;$("#shareBtn").onclick=drawCard;$("#nativeShareBtn").onclick=nativeShare;$("#copyBtn").onclick=copyText;$("#copyLinkBtn").onclick=()=>copyValue(location.href,"测试链接已复制");$("#backBtn").onclick=()=>show("#result");
-$("#downloadBtn").onclick=()=>{const a=document.createElement("a");a.download=`友情吃醋人格-${results[current].name}.png`;a.href=$("#shareCanvas").toDataURL("image/png");a.click()};
+function canvasBlob(){return new Promise(resolve=>$("#shareCanvas").toBlob(resolve,"image/png"))}
+async function shareResultImage(){const blob=await canvasBlob();if(!blob){toast("图片生成失败，请先保存图片");return}const file=new File([blob],`友情偏爱-${results[current].name}.png`,{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}toast("当前浏览器不支持图片直发，请先保存图片")}
+$("#startBtn").onclick=()=>{show("#quiz");renderQ()};$("#retryBtn").onclick=reset;$("#makeCardBtn").onclick=drawCard;$("#copyResultBtn").onclick=copyText;$("#shareBtn").onclick=drawCard;$("#shareImageBtn").onclick=shareResultImage;$("#copyBtn").onclick=copyText;$("#backBtn").onclick=()=>show("#result");
+$("#downloadBtn").onclick=()=>{const a=document.createElement("a");a.download=`友情偏爱-${results[current].name}.png`;a.href=$("#shareCanvas").toDataURL("image/png");a.click()};
 </script>
 </body>
 </html>
